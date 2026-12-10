@@ -25,3 +25,30 @@
 ## Deployment
 
 Visit the live site at [https://humorousadmin.aprameyakannan.com](https://humorousadmin.aprameyakannan.com)
+
+## Environment Variables
+
+| Variable          | Required            | Purpose                                                                                          |
+| ----------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
+| `GEMINI_API_KEY`  | Yes (for LaughALot) | Google Gemini API key used by `/api/chat` to generate jokes. Without it, the generator returns a 500 error. |
+
+Create a `.env.local` file in `webapp/` (Next.js loads it automatically, and it is gitignored):
+
+```
+GEMINI_API_KEY=your-gemini-key
+```
+
+## Local Development
+
+```bash
+cd webapp
+npm install
+# create .env.local with GEMINI_API_KEY (see above)
+npm run dev
+```
+
+Open <http://localhost:3000>. The landing, support, privacy, and `/laughalot` pages are served locally; the joke generator calls `/api/chat`, which reads `GEMINI_API_KEY` from `.env.local`.
+
+## Production Deployment
+
+`npm run deploy` builds the app with OpenNext and deploys it to Cloudflare Workers (see `open-next.config.ts` and `wrangler.jsonc`).
