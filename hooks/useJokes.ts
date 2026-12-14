@@ -22,6 +22,7 @@ const exponentialBackoff = (attempt: number) => {
 
 export const useJokes = () => {
   const [loading, setLoading] = useState(false);
+  const [isPreloading, setIsPreloading] = useState(false);
   const { getTopHumorStyles } = useSupabase();
 
   const loadLikedJokes = async (): Promise<string[]> => {
@@ -39,8 +40,10 @@ export const useJokes = () => {
 
     try {
       setLoading(true);
+      setIsPreloading(true);
       
       const externalJokes = await fetchExternalJokes();
+      setIsPreloading(false);
       const likedJokes = await loadLikedJokes();
 
       let prompt = `Generate a clever, short joke under 25 words in the style of ${humorStyle}. Keep it clean and modern. No politics or religion. Make it funny and relatable.`;
@@ -138,6 +141,7 @@ export const useJokes = () => {
       console.error('Error generating joke:', error);
       return null;
     } finally {
+      setIsPreloading(false);
       setLoading(false);
     }
   };
@@ -145,5 +149,6 @@ export const useJokes = () => {
   return {
     generateJoke,
     loading,
+    isPreloading,
   };
 }; 

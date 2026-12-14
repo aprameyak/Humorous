@@ -32,6 +32,7 @@ export default function JokeFeed({ onBackToHome, onOpenProfile }: JokeFeedProps)
   const [jokes, setJokes] = useState<Joke[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const isPreloading = loadingMore;
   const [currentIndex, setCurrentIndex] = useState(0);
   
   const translateY = useSharedValue(0);
@@ -235,6 +236,12 @@ export default function JokeFeed({ onBackToHome, onOpenProfile }: JokeFeedProps)
           </Animated.View>
         </GestureDetector>
       </View>
+      {isPreloading ? (
+        <View style={styles.nextJokeLoading}>
+          <ActivityIndicator size="small" color="#FF6B6B" />
+          <Text style={styles.nextJokeLoadingText}>Loading more jokes...</Text>
+        </View>
+      ) : null}
     </SafeAreaView>
   );
 }
