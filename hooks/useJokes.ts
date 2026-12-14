@@ -23,6 +23,8 @@ const exponentialBackoff = (attempt: number) => {
 export const useJokes = () => {
   const [loading, setLoading] = useState(false);
   const [isPreloading, setIsPreloading] = useState(false);
+  const [rateLimited, setRateLimited] = useState(false);
+  const [rateLimitMessage, setRateLimitMessage] = useState('');
   const { getTopHumorStyles } = useSupabase();
 
   const loadLikedJokes = async (): Promise<string[]> => {
@@ -67,17 +69,23 @@ export const useJokes = () => {
           
           if (requestCount >= MAX_REQUESTS_PER_MINUTE) {
             const waitTime = 60000 - (now - requestResetTime);
-            console.log(`Rate limit reached. Waiting ${waitTime}ms before retry...`);
+            setRateLimited(true);
+            setRateLimitMessage('Joke requests are paused for a moment.');
             await wait(waitTime);
             requestCount = 0;
             requestResetTime = Date.now();
+            setRateLimited(false);
+            setRateLimitMessage('');
           }
           
-          const timeSinceLastRequest = now - lastRequestTime;
+          const timeSinceLastRequest = Date.now() - lastRequestTime;
           if (timeSinceLastRequest < MIN_REQUEST_INTERVAL) {
             const waitTime = MIN_REQUEST_INTERVAL - timeSinceLastRequest;
-            console.log(`Waiting ${waitTime}ms to respect rate limit...`);
+            setRateLimited(true);
+            setRateLimitMessage('Waiting before the next joke request.');
             await wait(waitTime);
+            setRateLimited(false);
+            setRateLimitMessage('');
           }
           
           lastRequestTime = Date.now();
@@ -102,6 +110,8 @@ export const useJokes = () => {
           });
 
           if (response.status === 429) {
+            setRateLimited(true);
+            setRateLimitMessage('The joke service asked to slow down.');
             throw new Error(`Rate limited (429). Attempt ${attempt + 1}/${maxRetries}`);
           }
 
@@ -142,6 +152,7 @@ export const useJokes = () => {
       return null;
     } finally {
       setIsPreloading(false);
+      setRateLimited(false);
       setLoading(false);
     }
   };
@@ -150,5 +161,7 @@ export const useJokes = () => {
     generateJoke,
     loading,
     isPreloading,
+    rateLimited,
+    rateLimitMessage,
   };
 }; 
