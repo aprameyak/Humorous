@@ -18,12 +18,20 @@ export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
+  const [emailError, setEmailError] = useState('');
+
+  const emailLooksValid = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
   const handleSignIn = async () => {
     if (!email || !password) {
       Alert.alert('Error', 'Please fill in all fields');
       return;
     }
+    if (!emailLooksValid(email)) {
+      setEmailError('Enter an email address like name@example.com');
+      return;
+    }
+    setEmailError('');
 
     try {
       setLoading(true);
@@ -47,6 +55,11 @@ export default function LoginScreen() {
       Alert.alert('Error', 'Please fill in all fields');
       return;
     }
+    if (!emailLooksValid(email)) {
+      setEmailError('Enter an email address like name@example.com');
+      return;
+    }
+    setEmailError('');
 
     if (password.length < 6) {
       Alert.alert('Error', 'Password must be at least 6 characters');
@@ -97,11 +110,15 @@ export default function LoginScreen() {
               placeholder="Email"
               placeholderTextColor="#888"
               value={email}
-              onChangeText={setEmail}
+              onChangeText={(value) => {
+                setEmail(value);
+                if (emailError) setEmailError('');
+              }}
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
             />
+            {emailError ? <Text style={styles.emailError}>{emailError}</Text> : null}
             
             <TextInput
               style={styles.input}
@@ -202,6 +219,12 @@ const styles = StyleSheet.create({
   switchButtonText: {
     color: '#4285f4',
     fontSize: 14,
+  },
+  emailError: {
+    color: '#ff8a80',
+    fontSize: 13,
+    marginTop: -8,
+    marginBottom: 12,
   },
   
 });
