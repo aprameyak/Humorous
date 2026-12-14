@@ -40,6 +40,8 @@ GEMINI_API_KEY=your-gemini-key
 
 ## Local Development
 
+Requires Node.js 20 or newer and npm.
+
 ```bash
 cd webapp
 npm install
