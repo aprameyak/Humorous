@@ -30,7 +30,9 @@ Visit the live site at [https://humorousadmin.aprameyakannan.com](https://humoro
 
 | Variable          | Required            | Purpose                                                                                          |
 | ----------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
-| `GEMINI_API_KEY`  | Yes (for LaughALot) | Google Gemini API key used by `/api/chat` to generate jokes. Without it, the generator returns a 500 error. |
+| `GEMINI_API_KEY`  | Yes (for LaughALot) | Google Gemini API key used by `/api/chat` to generate jokes. Without it, the generator returns a 500 error. The landing, support, and privacy pages do not need this key. |
+
+The webapp does not use Supabase keys. Those belong to the iOS app, not this site.
 
 Create a `.env.local` file in `webapp/` (Next.js loads it automatically, and it is gitignored):
 
