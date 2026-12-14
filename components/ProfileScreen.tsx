@@ -149,7 +149,13 @@ export default function ProfileScreen({ onBack }: ProfileScreenProps) {
             <Text style={styles.menuItemArrow}>→</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={[styles.menuItem, styles.lastMenuItem]} onPress={handleSignOut}>
+          <TouchableOpacity
+            style={[styles.menuItem, styles.lastMenuItem]}
+            onPress={handleSignOut}
+            accessibilityRole="button"
+            accessibilityLabel="Log out"
+            accessibilityHint="Asks for confirmation before signing out"
+          >
             <Text style={styles.menuItemText}>Log Out</Text>
             <Text style={styles.menuItemArrow}>→</Text>
           </TouchableOpacity>
