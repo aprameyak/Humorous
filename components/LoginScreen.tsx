@@ -18,7 +18,7 @@ export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
-  const [emailError, setEmailError] = useState('');
+  const [emailError, setEmailError] = useState(''); const [passwordError, setPasswordError] = useState('');
 
   const emailLooksValid = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
@@ -61,8 +61,8 @@ export default function LoginScreen() {
     }
     setEmailError('');
 
-    if (password.length < 6) {
-      Alert.alert('Error', 'Password must be at least 6 characters');
+    setPasswordError(''); if (password.length < 6) {
+      setPasswordError('Password must be at least 6 characters');
       return;
     }
 
@@ -125,12 +125,12 @@ export default function LoginScreen() {
               placeholder="Password"
               placeholderTextColor="#888"
               value={password}
-              onChangeText={setPassword}
+              onChangeText={(value) => { setPassword(value); if (passwordError) setPasswordError(''); }}
               secureTextEntry
               autoCapitalize="none"
             />
-            
-            <TouchableOpacity
+            {passwordError ? <Text style={styles.emailError}>{passwordError}</Text>
+       : null}      <TouchableOpacity
               style={styles.primaryButton}
               onPress={isSignUp ? handleSignUp : handleSignIn}
               disabled={loading}
